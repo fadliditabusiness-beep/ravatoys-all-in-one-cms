@@ -1,0 +1,154 @@
+{
+  "siteConfig": {
+    "name": "RAVA Toys",
+    "tagline": "Belajar Seru Melalui Bermain",
+    "logo": "/assets/images/logo.png",
+    "url": "http://localhost:3100",
+    "whatsappNumber": "6282298948991",
+    "announcements": [
+      "Gratis Ongkir | Koleksi Terbaru | Produk Terlaris",
+      "Bahan Aman | Ramah Lingkungan | Mainan Edukatif Bersertifikat",
+      "Produk Coding Terbaru Telah Hadir | Stok Terbatas"
+    ]
+  },
+  "navLinks": [
+    {
+      "label": "Beranda",
+      "href": "/"
+    },
+    {
+      "label": "Produk",
+      "href": "/products"
+    },
+    {
+      "label": "Blog",
+      "href": "/blog"
+    },
+    {
+      "label": "FAQ",
+      "href": "/faq"
+    },
+    {
+      "label": "Kontak",
+      "href": "/contact"
+    }
+  ],
+  "hero": {
+    "eyebrow": "Learning Through Play",
+    "titleLine1": "Explore",
+    "titleLine2": "Through Play",
+    "description": "Membantu anak belajar melalui permainan yang menyenangkan. Rangkaian sensory play, busy book, flashcard, dan aktivitas edukatif yang dirancang untuk mendukung tumbuh kembang anak usia 2–8 tahun.",
+    "ctaLabel": "Lihat Koleksi",
+    "ctaHref": "/products",
+    "image": "/assets/images/hero-home.png",
+    "imageAlt": "Child playing with RAVA educational toys"
+  },
+  "collectionHero": {
+    "breadcrumb": [
+      "Beranda",
+      "Katalog"
+    ],
+    "title": "Semua Produk",
+    "description": "Temukan berbagai mainan edukatif, sensory play, flashcard, buku aktivitas, dan media belajar yang dirancang untuk mendukung tumbuh kembang anak melalui pengalaman bermain yang menyenangkan."
+  },
+  "sortOptions": [
+    "Terbaru",
+    "Terpopuler",
+    "Harga: Rendah ke Tinggi",
+    "Harga: Tinggi ke Rendah"
+  ],
+  "ratingBreakdown": [
+    {
+      "stars": 5,
+      "percent": 92
+    },
+    {
+      "stars": 4,
+      "percent": 6
+    },
+    {
+      "stars": 3,
+      "percent": 2
+    }
+  ],
+  "productDetail": {
+    "category": "Mainan Edukatif",
+    "ageRange": "Umur 3+",
+    "rating": 4.8,
+    "reviewCount": 0
+  },
+  "footer": {
+    "about": "RAVA Toys menghadirkan mainan edukatif, sensory play, dan buku aktivitas yang membantu anak belajar, berkreasi, dan berkembang melalui pengalaman bermain yang menyenangkan.",
+    "socialTitle": "Ikuti Kami",
+    "socialText": "Ikuti kami untuk mendapatkan inspirasi bermain, tips tumbuh kembang, dan informasi produk terbaru.",
+    "exploreTitle": "Explore",
+    "supportTitle": "Support",
+    "exploreLinks": [
+      {
+        "label": "Home",
+        "href": "/"
+      },
+      {
+        "label": "Products",
+        "href": "/products"
+      },
+      {
+        "label": "Blog",
+        "href": "/blog"
+      },
+      {
+        "label": "Testimonials",
+        "href": "/#testimonials"
+      }
+    ],
+    "supportLinks": [
+      {
+        "label": "FAQ",
+        "href": "/faq"
+      },
+      {
+        "label": "Contact",
+        "href": "/contact"
+      }
+    ]
+  },
+  "social": {
+    "instagram": "#",
+    "tiktok": "#",
+    "shopee": "#"
+  },
+  "productReviews": [
+    {
+      "name": "Sarah M.",
+      "rating": 5,
+      "timeAgo": "2 minggu yang lalu",
+      "quote": "The quality of the wood is exceptional. Unlike cheaper blocks, these have a weight and texture that feels truly premium. My 4-year-old hasn't stopped building 'castles' for days."
+    },
+    {
+      "name": "David L.",
+      "rating": 5,
+      "timeAgo": "1 bulan yang lalu",
+      "quote": "As an architect myself, I appreciate the precision of these cuts. They balance perfectly. It's beautiful enough to leave out on the coffee table!"
+    },
+    {
+      "name": "Elena R.",
+      "rating": 4,
+      "timeAgo": "2 bulan yang lalu",
+      "quote": "Love the sustainability aspect. The storage bag is a nice touch too. Only wish they came in even bigger sets!"
+    }
+  ],
+  "productFaqs": [
+    {
+      "question": "How do I clean the wooden blocks?",
+      "answer": "Simply wipe with a slightly damp, lint-free cloth. Avoid soaking in water or using harsh detergents, as this can raise the wood grain or damage the non-toxic finish. For a deeper clean, a mild solution of water and white vinegar can be used."
+    },
+    {
+      "question": "Are the paints safe if my child chews on them?",
+      "answer": "Yes! We use only water-based, non-toxic tints and food-grade linseed oil. Our products are rigorously tested and certified BPA-free and lead-free, ensuring they are completely safe for mouthing."
+    },
+    {
+      "question": "Is the wood prone to splintering?",
+      "answer": "We use solid, kiln-dried beechwood which is known for its high density and resistance to splintering. Every block undergoes a multi-stage sanding process to ensure all edges and corners are perfectly smooth."
+    }
+  ]
+}
