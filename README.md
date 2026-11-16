@@ -23,11 +23,18 @@ reachable and with an empty snapshot.
 ```bash
 cp .env.example .env.local     # already done in this checkout
 yarn install
-yarn dev                       # pulls the snapshot, then next dev on :3100
+yarn dev                       # checks the CMS, pulls the snapshot, next dev on :3100
 ```
 
-The CMS must be running — `cd ~/Work/AllInOneAdmin && docker compose up -d`
-serves it on :8000 with the admin at http://localhost:8000/admin/dashboard.
+`yarn dev` runs `scripts/ensure-cms.mjs` first. If the CMS does not answer on
+`CMS_API_URL`, and that URL is local, it starts Docker Desktop and
+`docker compose up -d` in `CMS_DIR` (default `~/Work/AllInOneAdmin`), then waits
+for the feed — roughly 10s when the containers already exist. A remote CMS is
+only reported as unreachable, never started.
+
+Admin: http://localhost:8000/admin/rava/rava-products
+
+Skip the check with `yarn dev:offline` or `CMS_SKIP_CHECK=1`.
 
 ## Environment
 
@@ -39,6 +46,8 @@ serves it on :8000 with the admin at http://localhost:8000/admin/dashboard.
 | `CMS_API_URL` | `http://127.0.0.1:8000` | CMS root for `cms:pull` |
 | `CMS_SITE` | `rava` | site slug inside the CMS |
 | `CMS_API_TOKEN` | empty | only when the CMS sets `CMS_API_TOKEN` |
+| `CMS_DIR` | `~/Work/AllInOneAdmin` | compose project `ensure-cms` starts |
+| `CMS_SKIP_CHECK` | unset | `1` skips the CMS check in `yarn dev` |
 
 For a deployed build, point `NEXT_PUBLIC_API_URL` and `CMS_API_URL` at the
 public CMS host.
@@ -47,8 +56,9 @@ public CMS host.
 
 | Command | Does |
 |---|---|
-| `yarn dev` | pull snapshot, then `next dev -p 3100` |
+| `yarn dev` | check/start the CMS, pull snapshot, then `next dev -p 3100` |
 | `yarn dev:offline` | `next dev -p 3100` without touching the CMS |
+| `yarn cms:ensure` | only the CMS check/start |
 | `yarn build` | pull snapshot, then `next build` |
 | `yarn start` | serve the build on :3100 |
 | `yarn cms:pull` | refresh `lib/cms-data.json` once |
@@ -76,7 +86,8 @@ GET /api/shop/rava/snapshot          # what cms:pull reads
 
 ## What changed against `rava-nextjs`
 
-- `lib/cms.ts`, `lib/cms-data.json`, `scripts/cms-pull.mjs` — new.
+- `lib/cms.ts`, `lib/cms-data.json`, `scripts/cms-pull.mjs`,
+  `scripts/ensure-cms.mjs`, `.nvmrc` — new.
 - `lib/data.ts` — the static constants are wrapped in `fromCms(...)`, with the
   old literal as the fallback. New exports: `hero`, `footerContent`, `socialUrls`.
 - `components/organisms/HeroSection.tsx`, `components/organisms/Footer.tsx`,
