@@ -7,6 +7,12 @@ const apiUrl = new URL(
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   output: "standalone",
+  experimental: {
+    // Prerendering calls the CMS once or more per page. Its shared hosting
+    // rejects bursts with HTTP 508, so keep the number of parallel pages low.
+    cpus: 2,
+    staticGenerationMaxConcurrency: 2,
+  },
   images: {
     // The backend is reached over a private network (Docker service network
     // in prod/compose, loopback in local dev) — Next's image optimizer
