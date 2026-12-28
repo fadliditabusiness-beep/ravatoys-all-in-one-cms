@@ -1,8 +1,10 @@
 import Image from "next/image";
+import Link from "next/link";
 import FooterColumn from "@/components/molecules/FooterColumn";
 import SocialLinks from "@/components/molecules/SocialLinks";
 import { footerContent, siteConfig } from "@/lib/data";
 import { getCurrentYear } from "@/lib/date";
+import { legalLinks } from "@/lib/legal";
 
 export default function Footer() {
   return (
@@ -47,6 +49,18 @@ export default function Footer() {
         </div>
 
         <div className="md:col-span-12 pt-12 mt-12 border-t border-surface-container text-center">
+          <ul className="flex flex-wrap justify-center gap-x-8 gap-y-3 mb-6">
+            {legalLinks.map((link) => (
+              <li key={link.href}>
+                <Link
+                  href={link.href}
+                  className="focus-ring text-on-surface-variant hover:text-on-secondary-container transition-all"
+                >
+                  {link.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
           <p className="text-on-surface-variant font-body-md text-body-md opacity-60">
             © {getCurrentYear()} {siteConfig.name}. All Rights
             Reserved.

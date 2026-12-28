@@ -257,7 +257,16 @@ ${kodePos}`,
             <span>Kirim Pesanan via WhatsApp</span>
           </button>
           <p className="text-center text-sm text-on-surface-variant mt-4">
-            Kamu akan diarahkan ke WhatsApp untuk menyelesaikan pesanan.
+            Kamu akan diarahkan ke WhatsApp untuk menyelesaikan pesanan. Dengan
+            mengirim pesanan, kamu menyetujui{" "}
+            <Link href="/terms" className="focus-ring underline">
+              Ketentuan Layanan
+            </Link>{" "}
+            dan telah membaca{" "}
+            <Link href="/privacy" className="focus-ring underline">
+              Kebijakan Privasi
+            </Link>
+            .
           </p>
         </div>
       </aside>

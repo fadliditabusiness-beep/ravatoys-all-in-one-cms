@@ -1,7 +1,16 @@
 import type { MetadataRoute } from "next";
 import { getAllProductSlugs, getAllBlogSlugs, siteConfig } from "@/lib/data";
 
-const staticRoutes = ["/", "/products", "/blog", "/faq", "/contact"];
+const staticRoutes = [
+  "/",
+  "/products",
+  "/blog",
+  "/faq",
+  "/contact",
+  "/terms",
+  "/privacy",
+  "/data-deletion",
+];
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const entries: MetadataRoute.Sitemap = staticRoutes.map((route) => ({

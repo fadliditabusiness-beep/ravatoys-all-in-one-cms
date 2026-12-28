@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import type { FormEvent } from "react";
+import Link from "next/link";
 import MaterialIcon from "@/components/atoms/MaterialIcon";
 import Input from "@/components/atoms/Input";
 import Textarea from "@/components/atoms/Textarea";
@@ -58,6 +59,13 @@ export default function ContactForm() {
         <MaterialIcon name="chat" />
         <span>Kirim via WhatsApp</span>
       </button>
+      <p className="text-center text-sm text-on-surface-variant">
+        Pesan dikirim lewat WhatsApp. Baca{" "}
+        <Link href="/privacy" className="focus-ring underline">
+          Kebijakan Privasi
+        </Link>
+        .
+      </p>
     </form>
   );
 }

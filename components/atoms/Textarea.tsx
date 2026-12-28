@@ -3,6 +3,7 @@ import type { ChangeEvent } from "react";
 type TextareaProps = {
   placeholder?: string;
   className?: string;
+  id?: string;
   name?: string;
   value?: string;
   onChange?: (e: ChangeEvent<HTMLTextAreaElement>) => void;
@@ -13,6 +14,7 @@ type TextareaProps = {
 export default function Textarea({
   placeholder,
   className = "",
+  id,
   name,
   value,
   onChange,
@@ -21,6 +23,7 @@ export default function Textarea({
 }: TextareaProps) {
   return (
     <textarea
+      id={id}
       name={name}
       placeholder={placeholder}
       value={value}

@@ -4,6 +4,7 @@ type InputProps = {
   type?: string;
   placeholder?: string;
   className?: string;
+  id?: string;
   name?: string;
   value?: string;
   onChange?: (e: ChangeEvent<HTMLInputElement>) => void;
@@ -14,6 +15,7 @@ export default function Input({
   type = "text",
   placeholder,
   className = "",
+  id,
   name,
   value,
   onChange,
@@ -22,6 +24,7 @@ export default function Input({
   return (
     <input
       type={type}
+      id={id}
       name={name}
       placeholder={placeholder}
       value={value}

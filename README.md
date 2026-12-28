@@ -18,6 +18,10 @@ which cannot await a fetch. Everything in it falls back to the literal that
 shipped with the site, so the storefront still builds and renders with no CMS
 reachable and with an empty snapshot.
 
+The legal pages (`/terms`, `/privacy`, `/data-deletion`) are not in the CMS:
+their text lives in `lib/legal.ts`. Bump `LEGAL_UPDATED_AT` when it changes, and
+revisit the privacy text when adding analytics, accounts or online payment.
+
 ## Setup
 
 ```bash
@@ -97,5 +101,8 @@ GET /api/shop/rava/snapshot          # what cms:pull reads
 - `next.config.mjs` — image host points at the CMS, uploads live under
   `/uploads/**` rather than `/storage/**`.
 - `Dockerfile` — passes `CMS_*` at build time, serves on 3100.
+
+- `/terms`, `/privacy`, `/data-deletion` — new pages, linked from the footer,
+  checkout and contact form.
 
 Nothing else was touched.
