@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import BlogDetailTemplate from "@/components/templates/BlogDetailTemplate";
 import JsonLd from "@/components/atoms/JsonLd";
+import { youtubeEmbedUrl } from "@/lib/youtube";
 import { absoluteUrl, getAllBlogSlugs, getBlogPostBySlug, siteConfig } from "@/lib/data";
 
 type Props = {
@@ -48,8 +49,23 @@ export default async function BlogDetailPage({ params }: Props) {
   const post = await getBlogPostBySlug(slug);
   if (!post) notFound();
 
+  const embedUrl = youtubeEmbedUrl(post.links?.youtube);
+
   return (
     <>
+      {post.type === "video" && embedUrl && post.image && post.publishedAt && (
+        <JsonLd
+          data={{
+            "@context": "https://schema.org",
+            "@type": "VideoObject",
+            name: post.title,
+            description: post.excerpt || post.title,
+            thumbnailUrl: [absoluteUrl(post.image)],
+            uploadDate: post.publishedAt,
+            embedUrl,
+          }}
+        />
+      )}
       <JsonLd
         data={{
           "@context": "https://schema.org",

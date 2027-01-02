@@ -1,5 +1,4 @@
-import BlogCard from "@/components/molecules/BlogCard";
-import RevealOnScroll from "@/components/atoms/RevealOnScroll";
+import BlogFilterList from "@/components/organisms/BlogFilterList";
 import { getBlogPosts } from "@/lib/data";
 
 export default async function BlogGrid() {
@@ -8,13 +7,20 @@ export default async function BlogGrid() {
   return (
     <section className="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
       {posts.length > 0 ? (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter">
-          {posts.map((post, i) => (
-            <RevealOnScroll key={post.slug} delay={(i % 6) * 60}>
-              <BlogCard {...post} />
-            </RevealOnScroll>
-          ))}
-        </div>
+        // Only what a card shows travels to the browser, not every article.
+        <BlogFilterList
+          posts={posts.map(
+            ({ slug, title, excerpt, image, publishedAt, type, category }) => ({
+              slug,
+              title,
+              excerpt,
+              image,
+              publishedAt,
+              type,
+              category,
+            }),
+          )}
+        />
       ) : (
         <p className="text-center font-body-md text-on-surface-variant py-12">
           Belum ada artikel blog.

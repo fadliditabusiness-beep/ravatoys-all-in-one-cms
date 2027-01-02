@@ -90,6 +90,10 @@ export type FaqItem = {
   answer: string;
 };
 
+export type BlogPostType = "article" | "video" | "pictures";
+
+export type SocialPlatform = "youtube" | "tiktok" | "instagram" | "facebook";
+
 export type BlogPost = {
   slug: string;
   title: string;
@@ -97,7 +101,15 @@ export type BlogPost = {
   content: string;
   image: string | null;
   publishedAt: string | null;
+  // Videos and picture posts come from AI Media Company HQ through the CMS.
+  // A CMS that only knows articles leaves these out.
+  type?: BlogPostType;
+  category?: string | null;
+  images?: string[];
+  links?: Partial<Record<SocialPlatform, string>>;
 };
+
+export type BlogPostSummary = Omit<BlogPost, "content" | "images" | "links">;
 
 export type Review = {
   name: string;

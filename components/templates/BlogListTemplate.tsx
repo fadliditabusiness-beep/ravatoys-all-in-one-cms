@@ -11,7 +11,7 @@ export default function BlogListTemplate() {
         <PageHero
           breadcrumb={["Home", "Blog"]}
           title="Blog"
-          description="Tips, inspirasi bermain, dan cerita seputar tumbuh kembang anak dari tim RAVA Toys."
+          description="Artikel, video, dan ide bermain seputar tumbuh kembang anak dari tim RAVA Toys."
         />
         <BlogGrid />
       </main>

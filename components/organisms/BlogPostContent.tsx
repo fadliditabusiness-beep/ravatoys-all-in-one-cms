@@ -1,10 +1,13 @@
 import Image from "next/image";
 import Link from "next/link";
 import MaterialIcon from "@/components/atoms/MaterialIcon";
+import PostMedia from "@/components/molecules/PostMedia";
 import { formatDate } from "@/lib/date";
 import type { BlogPost } from "@/lib/types";
 
 export default function BlogPostContent({ post }: { post: BlogPost }) {
+  const isArticle = (post.type ?? "article") === "article";
+
   return (
     <article className="max-w-3xl mx-auto px-margin-mobile md:px-margin-desktop">
       <Link
@@ -15,9 +18,11 @@ export default function BlogPostContent({ post }: { post: BlogPost }) {
         <span>Kembali ke Blog</span>
       </Link>
 
-      {post.publishedAt && (
+      {(post.publishedAt || post.category) && (
         <span className="text-label-caps font-label-caps text-secondary mb-stack-sm block">
-          {formatDate(post.publishedAt)}
+          {[post.category, post.publishedAt && formatDate(post.publishedAt)]
+            .filter(Boolean)
+            .join(" · ")}
         </span>
       )}
 
@@ -25,7 +30,9 @@ export default function BlogPostContent({ post }: { post: BlogPost }) {
         {post.title}
       </h1>
 
-      {post.image && (
+      {!isArticle && <PostMedia post={post} />}
+
+      {isArticle && post.image && (
         <div className="relative w-full aspect-video rounded-xl overflow-hidden mb-stack-lg bg-surface-container">
           <Image
             src={post.image}
@@ -38,7 +45,10 @@ export default function BlogPostContent({ post }: { post: BlogPost }) {
         </div>
       )}
 
-      <div className="blog-content" dangerouslySetInnerHTML={{ __html: post.content }} />
+      <div 
+        className={`blog-content ${isArticle ? "" : "[&_h2]:!text-[24px] [&_h2]:!mt-8 [&_h2]:!mb-2"}`}
+        dangerouslySetInnerHTML={{ __html: post.content }}
+      />
     </article>
   );
 }

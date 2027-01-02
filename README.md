@@ -18,6 +18,10 @@ which cannot await a fetch. Everything in it falls back to the literal that
 shipped with the site, so the storefront still builds and renders with no CMS
 reachable and with an empty snapshot.
 
+`/blog` shows three kinds of posts, with a filter: articles written in the CMS
+(Blog), and videos and picture posts that AI Media Company HQ sends to the CMS
+(Video & Postingan). All come from `/api/shop/rava/blog`; `type` tells them apart.
+
 The legal pages (`/terms`, `/privacy`, `/data-deletion`) are not in the CMS:
 their text lives in `lib/legal.ts`. Bump `LEGAL_UPDATED_AT` when it changes, and
 revisit the privacy text when adding analytics, accounts or online payment.
